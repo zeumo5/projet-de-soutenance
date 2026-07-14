@@ -1,0 +1,60 @@
+/* ============================================================================
+   StockFactPME - Styles communs aux modeles de facture (format A4)
+   Les informations de l'entete proviennent de la configuration de l'entreprise.
+   ============================================================================ */
+:root{
+  --navy:#15224f; --blue:#1f5fd6; --gold:#b8923f;
+  --ink:#222b3a; --muted:#717b8c; --line:#e3e8f0; --soft:#f5f7fb;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#dfe4ee;font-family:'Segoe UI',Inter,system-ui,Arial,sans-serif;color:var(--ink)}
+.sheet{
+  width:210mm;min-height:297mm;margin:0 auto;background:#fff;padding:18mm 16mm;
+  box-shadow:0 10px 40px rgba(21,34,79,.18);position:relative;
+}
+.mono{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+small{font-size:11px}
+
+/* identite */
+.co-name{font-size:19px;font-weight:800;color:var(--navy);letter-spacing:.2px}
+.co-meta{font-size:11.5px;color:var(--muted);line-height:1.7;margin-top:6px}
+.co-meta b{color:var(--ink);font-weight:600}
+
+/* table lignes (commune) */
+table.lines{width:100%;border-collapse:collapse;margin-top:18px;font-size:12.5px}
+table.lines th{background:var(--navy);color:#fff;font-weight:600;font-size:11px;text-transform:uppercase;
+  letter-spacing:.5px;padding:10px 12px;text-align:right}
+table.lines th:first-child{text-align:left;border-radius:7px 0 0 7px}
+table.lines th:last-child{border-radius:0 7px 7px 0}
+table.lines td{padding:11px 12px;text-align:right;border-bottom:1px solid var(--line)}
+table.lines td:first-child{text-align:left}
+table.lines tbody tr:nth-child(even){background:var(--soft)}
+.li-name{font-weight:600;color:var(--ink)}
+.li-ref{font-size:10.5px;color:var(--muted)}
+
+/* totaux */
+.totals{width:46%;margin-left:auto;margin-top:16px;font-size:13px}
+.totals .row{display:flex;justify-content:space-between;padding:7px 4px;border-bottom:1px solid var(--line)}
+.totals .row.grand{background:var(--navy);color:#fff;border:none;border-radius:9px;padding:13px 16px;margin-top:8px;font-size:15px;font-weight:700}
+.totals .row.grand.gold{background:linear-gradient(90deg,var(--gold),#caa455)}
+
+/* bloc client */
+.party-grid{display:flex;gap:24px;margin-top:22px}
+.party{flex:1;background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:14px 16px}
+.party .lab{font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--blue);font-weight:700;margin-bottom:7px}
+.party .nm{font-weight:700;font-size:14px;color:var(--navy)}
+.party .ln{font-size:11.5px;color:var(--muted);line-height:1.7;margin-top:3px}
+
+/* pied legal */
+.legal{margin-top:26px;border-top:1px solid var(--line);padding-top:12px;font-size:10.5px;color:var(--muted);line-height:1.7}
+.amount-words{margin-top:18px;background:var(--soft);border-left:3px solid var(--gold);padding:10px 14px;
+  font-size:12.5px;border-radius:0 8px 8px 0}
+.sign{display:flex;justify-content:flex-end;margin-top:30px;text-align:center}
+.sign .box{width:230px}
+.sign .l{font-size:11px;color:var(--muted)}
+.sign .area{height:62px;border-bottom:1px dashed #b9c2d4;margin-top:6px}
+
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px}
+.tag-pay{background:#fbecea;color:#d65745}
+.tag-paid{background:#e6f6ef;color:#1f9d6b}
